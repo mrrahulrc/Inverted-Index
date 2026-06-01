@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kibana-bg: #111217;
+  --color-kibana-card: #1d1f26;
+  --color-kibana-accent: #00b4a0;
+  --color-kibana-blue: #1ba9f5;
+  --color-kibana-yellow: #f0a30a;
+  --color-kibana-purple: #9b51e0;
+  --color-kibana-border: #343741;
+  --color-kibana-hover: #2a2c35;
+  --color-kibana-text-muted: #98a2b3;
+  
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+/* Custom Scrollbar Styles for Kibana Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111217;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343741;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4f5d;
+}
+
+body {
+  background-color: #111217;
+  color: #e7e9ed;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom styles for animations and visual elements */
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: #343741;
+  }
+  50% {
+    border-color: #00b4a0;
+  }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes glow-glow {
+  0%, 100% {
+    text-shadow: 0 0 4px rgba(0, 180, 160, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(0, 180, 160, 0.8);
+  }
+}
+
+.glow-text {
+  animation: glow-glow 3s infinite;
+}
+
+/* Custom utility for glassmorphism */
+.glass-panel {
+  background: rgba(29, 31, 38, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(52, 55, 65, 0.5);
+}
+
+/* Node graph styling */
+.node-circle {
+  transition: r 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+}
+
+.node-link {
+  stroke-dasharray: 5, 5;
+  animation: dash 10s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
